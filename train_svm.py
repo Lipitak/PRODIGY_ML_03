@@ -1,17 +1,7 @@
-"""
-PRODIGY_ML_03 - Cat vs Dog Classification using SVM
-=====================================================
-Dataset: Kaggle Dogs vs Cats (https://www.kaggle.com/c/dogs-vs-cats/data)
 
-Pipeline:
-1. Load images from train/ folder (filenames: cat.N.jpg, dog.N.jpg)
-2. Extract features -> both RAW PIXELS and HOG (compare which is better)
-3. Train/test split
-4. Compare kernels (linear, rbf, poly) using default params
-5. Tune the best kernel with GridSearchCV
-6. Evaluate: accuracy, confusion matrix, classification report
-7. Save the best model + scaler for later use (predict_image.py)
-"""
+#PRODIGY_ML_03 - Cat vs Dog Classification using SVM
+#=====================================================
+
 
 import os
 import cv2
@@ -24,29 +14,17 @@ from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, ConfusionMatrixDisplay
 
-# ----------------------------
-# CONFIG
-# ----------------------------
-# This dataset has TWO SEPARATE FOLDERS (not filename-prefix style):
-#   kagglecatsanddogs_3367a/PetImages/Cat/*.jpg
-#   kagglecatsanddogs_3367a/PetImages/Dog/*.jpg
-PETIMAGES_DIR = "." # path to the folder that contains Cat/ and Dog/
-IMG_SIZE = 64                  # resize all images to IMG_SIZE x IMG_SIZE
-SAMPLES_PER_CLASS = 1000       # subset size (25000 total is too slow for SVM) -> increase later if you want
+
+PETIMAGES_DIR = "."
+IMG_SIZE = 64                  
+SAMPLES_PER_CLASS = 1000       
 RANDOM_STATE = 42
 
 # ----------------------------
 # STEP 1: LOAD IMAGES
 # ----------------------------
 def load_images(petimages_dir, samples_per_class):
-    """
-    Reads images from PetImages/Cat and PetImages/Dog, resizes to IMG_SIZE x IMG_SIZE,
-    converts to grayscale.
-    Returns: list of images (as numpy arrays), list of labels (0=cat, 1=dog)
-
-    Note: this dataset has some corrupted/truncated image files (known issue) -
-    we skip any file that fails to read instead of crashing.
-    """
+    
     images = []
     labels = []
 
@@ -86,11 +64,7 @@ def extract_raw_pixel_features(images):
 
 
 def extract_hog_features(images):
-    """
-    HOG (Histogram of Oriented Gradients) captures edges/shapes
-    (e.g. ear shape, face outline) instead of raw brightness values.
-    This usually helps SVM separate cats vs dogs better.
-    """
+    
     hog_features = []
     for img in images:
         feat = hog(
